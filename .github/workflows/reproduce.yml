@@ -1,0 +1,45 @@
+name: Check inputs and redraw figures
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Check for missing or empty inputs and resolve the numerical job list
+        run: |
+          python reproduce.py --verify
+          python experiments/sampling/run_fig04.py --dry-run > "$RUNNER_TEMP/fig04.txt"
+          python experiments/sampling/run_fig10.py --dry-run > "$RUNNER_TEMP/fig10.txt"
+          grep -q '^57 job(s) requested' "$RUNNER_TEMP/fig04.txt"
+          grep -q '^51 job(s) requested' "$RUNNER_TEMP/fig10.txt"
+          python experiments/evolution/run_evolution.py --dry-run > "$RUNNER_TEMP/evolution.txt"
+          test "$(grep -c '^env ' "$RUNNER_TEMP/evolution.txt")" -eq 74
+      - name: Redraw and inspect all twelve figures
+        run: |
+          python -m pip install -r requirements.txt
+          python reproduce.py
+          python - <<'PY'
+          from pathlib import Path
+          import pikepdf
+
+          folder = Path("figures/source")
+          files = sorted(folder.glob("*.pdf"))
+          assert len(files) == 12, files
+          for path in files:
+              with pikepdf.open(path) as pdf:
+                  assert len(pdf.pages) == 1 and "/Contents" in pdf.pages[0], path
+          PY
