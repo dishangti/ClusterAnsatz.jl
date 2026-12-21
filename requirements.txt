@@ -1,0 +1,6 @@
+# Redraw the archived results with Python 3.12.
+matplotlib==3.10.5
+numpy==2.2.6
+pandas==2.3.1
+pillow==11.3.0
+pikepdf==10.18.4

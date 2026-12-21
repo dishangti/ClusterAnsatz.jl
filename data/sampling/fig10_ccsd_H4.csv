@@ -1,0 +1,2 @@
+Molecule,IntegralSourceKind,FCI_Total_Energy,CCSD_Projective_Total_Energy,GlobalL2Absolute,ProjectiveEnergyRelativeError
+H4,original_GHF_integrals,-2.1162567065085107,-2.1158721211118636,0.0169550063705414,0.00018172908582607733

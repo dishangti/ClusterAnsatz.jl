@@ -1,0 +1,9 @@
+# Preserve the original bytes of the distributed data on every platform.
+*.csv -text
+*.json -text
+*.csv.gz binary
+*.h5 binary
+*.jld2 binary
+*.jl text eol=lf
+*.py text eol=lf
+*.toml text eol=lf

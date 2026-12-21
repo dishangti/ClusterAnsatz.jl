@@ -1,0 +1,2 @@
+Molecule,IntegralSourceKind,FCI_Total_Energy,CCSD_Projective_Total_Energy,GlobalL2Absolute,ProjectiveEnergyRelativeError
+H2O,recovered_cached_H_integrals,-75.01243743248381,-75.0123210561508,0.006452380027361667,1.5514271632080983e-6
