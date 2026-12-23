@@ -4,6 +4,14 @@ ClusterAnsatz.jl is a Julia package for representing fermionic wavefunctions wit
 
 The [examples](examples/) run on small arrays you can replace with your own. They require only Julia and the package dependencies.
 
+## Citation
+
+This repository includes the code, data, and [reproduction guide](docs/reproduction.md) for the following paper.
+
+> Fabian Faulstich, Yuehaw Khoo, and Jifeng Luo.  
+> *Compressed coupled-cluster representation for antisymmetric functions*.  
+> [arXiv:2612.35506](https://arxiv.org/abs/2612.35506) (2026).
+
 ## Installation
 
 Use Julia 1.11. The bundled environments were tested with Julia 1.11.9. To try the package, run these commands in the downloaded `ClusterAnsatz.jl` directory.
@@ -64,10 +72,6 @@ julia --project=. examples/imaginary_time.jl
 julia --project=. examples/low_rank.jl
 julia --project=. -e 'using Pkg; Pkg.test()'
 ```
-
-## Research and reproducibility
-
-The [reproduction guide](docs/reproduction.md) maps all 12 figures in *Compressed coupled-cluster representation for antisymmetric functions* to their data, scripts and numerical settings. It covers [fitting](docs/fitting.md), [MP2 rank sweeps](docs/mp2.md), [residual sampling](docs/sampling.md) and [low-rank evolution](docs/evolution.md). The simulations have their own Julia environment under [experiments/](experiments/).
 
 ## License
 
