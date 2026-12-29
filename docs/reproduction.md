@@ -1,6 +1,6 @@
 # Reproducing the paper figures
 
-These experiments accompany *Compressed coupled-cluster representation for antisymmetric functions* by Fabian Faulstich, Jifeng Luo and Yuehaw Khoo. Figures 1–6 appear in the main text and Figures 7–12 in the appendices. Run all commands from the [repository root](../). For the Julia API and examples, see the [package README](../README.md).
+These experiments accompany *Compressed coupled-cluster representation for antisymmetric functions* by Fabian Faulstich, Yuehaw Khoo, and Jifeng Luo. Figures 1–6 appear in the main text and Figures 7–12 in the appendices. Run all commands from the [repository root](../). For the Julia API and examples, see the [package README](../README.md).
 
 **Figure 5 uses the revised trajectories.** LiH and H₂O were recomputed with the same orbital data as their CCSD reference lines. The six H₄ trajectories are unchanged. [The evolution guide](evolution.md) gives the stopping rules and numerical comparisons for Figures 5 and 6.
 
